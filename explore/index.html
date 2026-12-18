@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+<meta name="referrer" content="same-origin">
+<title>探索 - Benjamin&#39;s Blog</title>
+
+  <meta name="description" content="Benjamin&#39;s Blog的文章分类" />
+
+
+  <link rel="canonical" href="https://yyl125.top/explore/" />
+
+<link rel="shortcut icon" href="https://yyl125.top/favicon.ico">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@3.7.2/animate.min.css">
+<link rel="stylesheet" href="https://yyl125.top/media/css/tailwind.css">
+<link rel="stylesheet" href="https://yyl125.top/styles/main.css">
+
+
+<script src="https://yyl125.top/media/scripts/livephotoskit.js"></script>
+<link rel="alternate" type="application/atom+xml" title="探索 - Benjamin&#39;s Blog - Atom Feed" href="https://yyl125.top/atom.xml">
+
+
+
+  <script defer src="https://umami.yyl125.cc/feedback.js" data-website-id="7ac7b513-9366-4d64-ae65-0a97bf211058"></script>
+  <script type="text/javascript">
+    (() => {
+      const name = 'outbound-link-click';
+      document.querySelectorAll('a').forEach(a => {
+        if (a.host !== window.location.host && !a.getAttribute('data-umami-event')) {
+          a.setAttribute('data-umami-event', name);
+          a.setAttribute('data-umami-event-url', a.href);
+        }
+      });
+    })();
+  </script>
+
+<script defer>
+(function (document) {
+  const SOURCE = 'https://cdn.jsdelivr.net';
+  const DEST = 'https://gcore.jsdelivr.net';
+  const $ = document.querySelectorAll.bind(document);
+  const checkAvailable = (callback) => {
+    let timeoutId;
+    const newNode = document.createElement('link');
+    newNode.rel = 'stylesheet';
+    newNode.text = 'text/css';
+    const onError = () => {
+      if (!timeoutId) {
+        return;
+      }
+
+      clearTimeout(timeoutId);
+      timeoutId = 0;
+      newNode.href = 'about:blank';
+      newNode.remove();
+      callback(false);
+    };
+
+    timeoutId = setTimeout(onError, 2000);
+    newNode.addEventListener('error', onError);
+    newNode.addEventListener('load', function () {
+      newNode.remove();
+      clearTimeout(timeoutId);
+      callback(true);
+    });
+
+    newNode.href =
+      SOURCE +
+      '/gh/PipecraftNet/jsdelivr-auto-fallback@main/empty.css?' +
+      Date.now();
+    document.head.insertAdjacentElement('afterbegin', newNode);
+  };
+
+  const replaceElementSrc = () => {
+    for (const element of $('link[rel="stylesheet"]')) {
+      if (element.href && element.href.includes(SOURCE)) {
+        element.href = element.href.replace(SOURCE, DEST);
+      }
+    }
+
+    for (const element of $('script')) {
+      if (element.src && element.src.includes(SOURCE)) {
+        const newNode = document.createElement('script');
+        newNode.src = element.src.replace(SOURCE, DEST);
+        element.defer = true;
+        element.src = '';
+        element.before(newNode);
+        element.remove();
+      }
+    }
+
+    for (const element of $('img')) {
+      if (element.src && element.src.includes(SOURCE)) {
+        const source = element.src;
+        // Used to cancel loading. Without this line it will remain pending status.
+        element.src = '';
+        element.src = source.replace(SOURCE, DEST);
+      }
+    }
+  };
+
+  checkAvailable(function (isAvailable) {
+    if (isAvailable) {
+      return;
+    }
+
+    console.warn(SOURCE + ' is not available.');
+
+    replaceElementSrc();
+    // Replace dynamically added elements
+    setInterval(replaceElementSrc, 500);
+  });
+})(document);
+</script>
+</head>
+<body class="rocky-discovery-page">
+  <div class="antialiased flex flex-col min-h-screen" id="app">
+    <div class="nav py-3 md:py-8 fixed w-full z-10 bg-gray-50 dark:bg-gray-700 transition-all duration-300" :class="{ 'scroll': scrolled }">
+  <div class="flex justify-end px-4">
+    <div class="w-8 h-8 flex justify-center items-center rounded-full md:hidden" @click="showMenu = !showMenu">
+      <i class="ri-close-line" v-show="showMenu"></i>
+      <i class="ri-menu-3-line" v-show="!showMenu"></i>
+    </div>
+  </div>
+  <nav class="max-w-6xl w-full mx-auto text-center flex flex-col md:flex-row justify-center md:block" :class="`${ showMenu ? 'block' : 'hidden' }`">
+    
+      <a href="/" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        首页
+      </a>
+    
+      <a href="/explore" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        探索
+      </a>
+    
+      <a href="/archives" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        归档
+      </a>
+    
+      <a href="/gallery" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        相册
+      </a>
+    
+      <a href="/reflection" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        随想
+      </a>
+    
+      <a href="/record" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        记录
+      </a>
+    
+      <a href="/collection" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        收藏
+      </a>
+    
+      <a href="/about" target="" class="py-2 md:py-1 px-4 mx-4 inline-flex transition font-semibold rounded dark:hover:bg-gray-600 hover:bg-gray-200">
+        关于
+      </a>
+    
+  </nav>
+</div>
+
+    <main class="max-w-4xl w-full mx-auto pt-32">
+      <header class="explore-heading" v-pre>
+  <h1 class="text-2xl font-bold">探索</h1>
+  <nav aria-label="探索文章">
+    
+      <a class="explore-tab" href="https://yyl125.top/explore/" aria-current="page">分类</a>
+    
+    <a class="explore-tab" href="https://yyl125.top/explore-tags/" >标签</a>
+  </nav>
+</header>
+
+      <div class="explore-grid" v-pre>
+        
+          <section class="explore-group shadow-box bg-white dark:bg-gray-600 rounded-lg" id="category-%E5%8E%9F%E5%88%9B%E8%A7%86%E8%A7%92">
+            <h2>
+              <span class="explore-symbol"><i data-category-icon="ri-focus-mode" aria-hidden="true"></i>
+</span>
+              
+                <a class="explore-name" href="https://yyl125.top/category/meta_view/">原创视角</a>
+              
+              <span class="explore-count">7 篇</span>
+            </h2>
+            <ul>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/who_is_suitable_for_mac/">适合用 Mac 的是哪些人</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/not_easy_to_say_goodbye_to_flash/">Adobe Flash，想说「再见」不容易</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/the_meaning_of_iPhone_SE/">iPhone SE 系列存在的意义</a></li>
+              
+            </ul>
+            <a class="explore-more" href="https://yyl125.top/category/meta_view/" aria-label="查看「原创视角」全部文章">查看全部 →</a>
+          </section>
+        
+          <section class="explore-group shadow-box bg-white dark:bg-gray-600 rounded-lg" id="category-%E5%A5%87%E6%8A%80%E6%B7%AB%E5%B7%A7">
+            <h2>
+              <span class="explore-symbol"><i data-category-icon="ri-book-marked-line" aria-hidden="true"></i>
+</span>
+              
+                <a class="explore-name" href="https://yyl125.top/category/ingenious_skills/">奇技淫巧</a>
+              
+              <span class="explore-count">8 篇</span>
+            </h2>
+            <ul>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/discuss_ablout_esim_of_china_mainland/">中国大陆 eSIM 问题详解</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/some_things_happened_to_steam_deck/">折腾 Steam Deck 二三事</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/remove_completely_macos_system_extensions_and_kext/">移除 macOS 无用的系统扩展和内核扩展</a></li>
+              
+            </ul>
+            <a class="explore-more" href="https://yyl125.top/category/ingenious_skills/" aria-label="查看「奇技淫巧」全部文章">查看全部 →</a>
+          </section>
+        
+          <section class="explore-group shadow-box bg-white dark:bg-gray-600 rounded-lg" id="category-%E5%A5%BD%E7%89%A9%E5%85%A5%E6%89%8B">
+            <h2>
+              <span class="explore-symbol"><i data-category-icon="ri-shopping-cart-2-line" aria-hidden="true"></i>
+</span>
+              
+                <a class="explore-name" href="https://yyl125.top/category/new_staff/">好物入手</a>
+              
+              <span class="explore-count">5 篇</span>
+            </h2>
+            <ul>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/bought_recently_002/">最近买了啥 Vol.002</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/bought_recently_001/">最近买了啥 Vol.001</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/the_experience_with_ayaneo_air/">始于颜值，止于体验｜Ayaneo Air 掌机从入手到出售</a></li>
+              
+            </ul>
+            <a class="explore-more" href="https://yyl125.top/category/new_staff/" aria-label="查看「好物入手」全部文章">查看全部 →</a>
+          </section>
+        
+          <section class="explore-group shadow-box bg-white dark:bg-gray-600 rounded-lg" id="category-%E5%BC%80%E5%8F%91">
+            <h2>
+              <span class="explore-symbol"><i data-category-icon="ri-terminal-box-line" aria-hidden="true"></i>
+</span>
+              
+                <a class="explore-name" href="https://yyl125.top/category/develop/">开发</a>
+              
+              <span class="explore-count">2 篇</span>
+            </h2>
+            <ul>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/release_gridea_remote/">想要远程使用 Gridea？没问题</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/ready_for_gridea_on_macos_28/">提前为 macOS 28 做准备，改了一版 Gridea</a></li>
+              
+            </ul>
+            <a class="explore-more" href="https://yyl125.top/category/develop/" aria-label="查看「开发」全部文章">查看全部 →</a>
+          </section>
+        
+          <section class="explore-group shadow-box bg-white dark:bg-gray-600 rounded-lg" id="category-%E6%B8%B8%E6%88%8F%E4%BA%BA%E7%94%9F">
+            <h2>
+              <span class="explore-symbol"><i data-category-icon="ri-game-line" aria-hidden="true"></i>
+</span>
+              
+                <a class="explore-name" href="https://yyl125.top/category/game_life/">游戏人生</a>
+              
+              <span class="explore-count">1 篇</span>
+            </h2>
+            <ul>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/hyrule_warriors_age_of_calamity_demo/">《塞尔达无双：灾厄启示录》（体验版）试玩体验</a></li>
+              
+            </ul>
+            <a class="explore-more" href="https://yyl125.top/category/game_life/" aria-label="查看「游戏人生」全部文章">查看全部 →</a>
+          </section>
+        
+          <section class="explore-group shadow-box bg-white dark:bg-gray-600 rounded-lg" id="category-%E7%AE%80%E5%8D%95%E8%81%8A%E8%81%8A">
+            <h2>
+              <span class="explore-symbol"><i data-category-icon="ri-discuss-line" aria-hidden="true"></i>
+</span>
+              
+                <a class="explore-name" href="https://yyl125.top/category/small_talk/">简单聊聊</a>
+              
+              <span class="explore-count">5 篇</span>
+            </h2>
+            <ul>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/write_to_gridea/">Write To Gridea</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/apple_beta_software_update_reminder/">Apple 测试版软件备忘录</a></li>
+              
+                <li><a class="explore-story" href="https://yyl125.top/post/small_talk_about_apple_event_2022_mar/">简单聊聊 Apple 特别活动（2022, Mar 9）</a></li>
+              
+            </ul>
+            <a class="explore-more" href="https://yyl125.top/category/small_talk/" aria-label="查看「简单聊聊」全部文章">查看全部 →</a>
+          </section>
+        
+      </div>
+      
+      <div class="text-center mt-8"><a class="btn btn-white" href="https://yyl125.top/archives/">全部文章</a></div>
+      <footer class="py-12 text-center px-4 md:px-0" v-pre>
+  共 29 篇文章｜<a href="https://yyl125.top/copyright" target="_blank">版权信息与资源使用说明</a>｜<i class="ri-rss-line"></i> <a href="https://yyl125.top/atom.xml" target="_blank">RSS</a><br>Copyright © 2026 Benjamin. CC BY-NC-SA 4.0
+</footer>
+
+    </main>
+  </div>
+  <script src="https://yyl125.top/media/scripts/vue.js"></script>
+  <script src="https://yyl125.top/media/scripts/main.js"></script>
+</body>
+</html>
